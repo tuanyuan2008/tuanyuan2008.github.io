@@ -24,9 +24,37 @@ function findBear(){
  try{localStorage.roomHideouts=JSON.stringify(seen)}catch{}
  say(seen.length===hiding.length?'All five hiding places found!':(images.personal?'Found the plush':'Found Bewear!')+' · '+seen.length+' of 5 hiding places')
 }
-const piano=new Audio('practice.mp3')
+const pianoFile='from-the-start.mp3'
+const pianoCredit='From the Start · Laufey · 4/20/26\nArranged by Sophia Liu · Played by Sarah Chen'
+const piano=new Audio()
+piano.preload='none'
+piano.defaultPlaybackRate=1.3
+piano.src=pianoFile
+piano.preservesPitch=true
+piano.playbackRate=piano.defaultPlaybackRate
 piano.loop=true;piano.volume=.45
-let music=piano,customUrl='',songName=''
+let music=piano
+function newYearSky(t){
+ if(party!=='silver'||!['Twilight','Night','Midnight'].includes(phase))return
+ const still=matchMedia('(prefers-reduced-motion: reduce)').matches
+ c.save()
+ for(const [x,y,d,r,color] of [[151,59,0,19,'#ffd48b'],[271,42,1800,16,'#e8e6ff'],[194,39,3700,13,'#ffac9e']]){
+  const u=still?(x===194?2:.55):((t+d)%5600)/2100
+  if(u>1)continue
+  c.fillStyle=color
+  for(let i=0;i<16;i++){
+   const angle=i*Math.PI/8
+   for(let j=0;j<4;j++){
+    const a=u-j*.035
+    if(a<0)continue
+    const length=r*(1-(1-a)**3)*(i%2?.78:1)
+    c.globalAlpha=(1-u*u)*(1-j*.21)
+    c.fillRect(Math.round(x+Math.cos(angle)*length),Math.round(y+Math.sin(angle)*length+a*a*6),1.15,1.15)
+   }
+  }
+ }
+ c.restore()
+}
 function windowWeather(t){
  c.save()
  // Only the individual panes, leaving the mullions and indoor silhouettes clear.
@@ -43,7 +71,7 @@ function windowWeather(t){
  }
  c.clip()
  c.beginPath();c.moveTo(67,105);c.lineTo(85,78);c.lineTo(108,52);c.lineTo(264,13);c.lineTo(305,14);c.lineTo(303,42);c.lineTo(335,96);c.lineTo(332,136);c.lineTo(298,191);c.lineTo(165,185);c.lineTo(132,180);c.lineTo(95,209);c.lineTo(36,175);c.closePath();c.clip()
- drawTrain(t);drawPlane(t);if(["still","cloud"].includes(weather)){c.restore();return}
+ newYearSky(t);drawTrain(t);drawPlane(t);if(["still","cloud"].includes(weather)){c.restore();return}
  if(weather==='fog'){c.fillStyle='#ede8e371';c.fillRect(0,0,360,240);c.restore();return}
  for(const [a,b,s] of rain){
   let snow=weather==='snow',yy=(b+t*s*(snow?.068:weather==='shower'?.82:.49))%236
@@ -71,6 +99,33 @@ function accents(t){
  if(bouquet==='rose'){shade(237,414,14,4);prop('rose',212,344)}
  else if(!original){shade(237,414,14,4);draw('blossom',209.5,329.5,75.5,87)}
  prop('record',613,155)
+ // Rest the folded program against the right panel beside the turntable.
+ c.save()
+ c.translate(699,220)
+ c.transform(1,.165,0,1,0,0)
+ function ink(color,x,y,w,h){c.fillStyle=color;c.fillRect(x,y,w,h)}
+ ink('#240f16aa',-4,-2,22,3)
+ ink('#1a0c13cc',-1,-1,18,2)
+ c.transform(1,0,-.12,1,0,0)
+ ink('#170d16',-1,-23,17,23)
+ ink('#72422e',14,-22,1,21)
+ ink('#b88554',13,-22,1,22)
+ ink('#123328',0,-22,13,22)
+ ink('#24523a',1,-18,11,14)
+ ink('#e9ad42',0,-22,13,4)
+ ink('#ffda79',0,-22,12,.6)
+ for(let x=1;x<12;x+=1.55)ink('#432819',x,-21,1,2)
+ ink('#12191c',6,-17,1,8)
+ ink('#12191c',5,-15,3,4)
+ ink('#12191c',4,-13,5,2)
+ ink('#10151a',2,-12,9,1)
+ ink('#90b75f',4,-10,3,2)
+ ink('#15191a',7,-10,2,4)
+ ink('#e3c98a',2,-6,9,1)
+ ink('#bc905c',4,-4,5,.6)
+ ink('#f1b76566',0,-22,.7,21)
+ ink('#140b16aa',0,-1,14,1)
+ c.restore()
  if(pose==='Vinyl'){let a=t*.0035;c.fillStyle='#ffed9a';c.fillRect(668+6*Math.cos(a),194+2*Math.sin(a),1.5,.8)}
  if(props.Cards){shade(274,455,22,5);prop('cards',254,441)}
  if(props.Cube){shade(242,459,12,4);prop('cube',232,440)}
