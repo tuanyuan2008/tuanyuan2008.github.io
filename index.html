@@ -103,6 +103,28 @@
   </style>
   <link rel="icon" type="image/png" href="https://people.eecs.berkeley.edu/~barron/seal_icon.png">
   <title>Sarah Chen &#183; Home</title>
+<script>
+(() => {
+  if (location.hostname !== 'tuanyuan2008.github.io' || navigator.globalPrivacyControl || navigator.doNotTrack === '1') return;
+  function count() {
+    if (document.visibilityState !== 'visible') return;
+    document.removeEventListener('visibilitychange', count);
+    const now = Date.now(), key = 'visit.home';
+    let entry = 'home';
+    try {
+      if (now - Number(sessionStorage.getItem(key)) < 1800000) return;
+      sessionStorage.setItem(key, String(now));
+    } catch {}
+    fetch('https://window-feeds-sc-28.coypike32.chatgpt.site/visit/' + entry, {
+      method: 'POST', credentials: 'omit', referrerPolicy: 'no-referrer', keepalive: true
+    }).then(r => { if (!r.ok) throw Error(); }).catch(() => {
+      try { if (sessionStorage.getItem(key) === String(now)) sessionStorage.removeItem(key); } catch {}
+    });
+  }
+  document.addEventListener('visibilitychange', count);
+  count();
+})();
+</script>
 
   <link href="./_files/css" rel="stylesheet" type="text/css">
   <style id="dark-reader-style" type="text/css">@media screen {
@@ -288,7 +310,10 @@ html {
                 (() => {
                     const photo = document.currentScript.previousElementSibling;
                     let last;
-                    const open = () => location.assign('/apt/');
+                    const open = () => {
+                        try { sessionStorage.setItem('portraitAt', String(Date.now())); } catch {}
+                        location.assign('/apt/');
+                    };
                     photo.addEventListener('click', e => {
                         const now = performance.now();
                         if (e.detail === 0 || e.detail === 2 || (last && now - last.time < 400 &&
