@@ -105,10 +105,36 @@
   <title>Sarah Chen &#183; Home</title>
 <script>
 (() => {
+  const pref = 'portfolio.excludeVisits';
+  const action = location.hash;
+  if (action === '#exclude-me' || action === '#count-me') {
+    const exclude = action === '#exclude-me';
+    let message;
+    try {
+      if (exclude) localStorage.setItem(pref, 'yes');
+      else localStorage.removeItem(pref);
+      message = exclude ? 'Your visits are excluded on this browser.' : 'Visit counting restored on this browser.';
+      history.replaceState(null, '', location.pathname + location.search);
+    } catch { message = 'Could not save your preference. Allow site storage and try again.'; }
+    document.addEventListener('DOMContentLoaded', () => {
+      const note = document.createElement('div');
+      note.setAttribute('role', 'status');
+      note.textContent = message;
+      note.style.cssText = 'position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:2147483647;background:#fffaf0;color:#342b28;padding:12px 18px;border-radius:12px;box-shadow:0 2px 12px #0002;font:15px/1.4 system-ui;text-align:center;width:max-content;max-width:80vw';
+      document.body.append(note);
+      setTimeout(() => note.remove(), 6500);
+    });
+    return;
+  }
+  function excluded() {
+    try { return localStorage.getItem(pref) === 'yes'; } catch { return true; }
+  }
+  if (excluded()) return;
   if (location.hostname !== 'tuanyuan2008.github.io' || navigator.globalPrivacyControl || navigator.doNotTrack === '1') return;
   function count() {
     if (document.visibilityState !== 'visible') return;
     document.removeEventListener('visibilitychange', count);
+    if (excluded()) return;
     const now = Date.now(), key = 'visit.home';
     let entry = 'home';
     try {
