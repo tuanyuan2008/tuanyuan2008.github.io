@@ -1,4 +1,29 @@
 <!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name=robots content="noindex,nofollow"><meta name="room-api" content="https://window-feeds-sc-28.coypike32.chatgpt.site"><title>Sarah Chen</title>
+<script>
+(() => {
+  if (location.hostname !== 'tuanyuan2008.github.io' || navigator.globalPrivacyControl || navigator.doNotTrack === '1') return;
+  function count() {
+    if (document.visibilityState !== 'visible') return;
+    document.removeEventListener('visibilitychange', count);
+    const now = Date.now(), key = 'visit.apt';
+    let entry = 'apt';
+    try {
+      const opened = Number(sessionStorage.getItem('portraitAt'));
+      sessionStorage.removeItem('portraitAt');
+      if (now - opened < 60000 && now >= opened) entry = 'portrait';
+      if (now - Number(sessionStorage.getItem(key)) < 1800000) return;
+      sessionStorage.setItem(key, String(now));
+    } catch {}
+    fetch('https://window-feeds-sc-28.coypike32.chatgpt.site/visit/' + entry, {
+      method: 'POST', credentials: 'omit', referrerPolicy: 'no-referrer', keepalive: true
+    }).then(r => { if (!r.ok) throw Error(); }).catch(() => {
+      try { if (sessionStorage.getItem(key) === String(now)) sessionStorage.removeItem(key); } catch {}
+    });
+  }
+  document.addEventListener('visibilitychange', count);
+  count();
+})();
+</script>
 <script>if(true)document.documentElement.classList.add('roomOnly')</script><style>
 *{box-sizing:border-box}body{margin:0;background:#fcfaf7;color:#17161a;font:18px/1.45 Arial,sans-serif}main{width:min(91%,1170px);margin:auto;padding-bottom:60px}header,nav,.row,.links{display:flex;align-items:center;gap:30px}header{justify-content:space-between;padding:19px 0;border-bottom:1px solid #c2bfb8}button,a{font:inherit;cursor:pointer;color:inherit;background:none;padding:0;border:0;text-decoration:none}a:hover,button:hover,.links,span,#shark{color:#1938dc}#shark{width:100px;position:relative;transition:.25s}#shark:hover{transform:rotate(-8deg) scale(1.1)}svg{display:block}#shark i{position:absolute;top:1px;right:-5px;animation:pulse 2s infinite;font:16px Georgia}@keyframes pulse{50%{opacity:.25;transform:translateY(-5px)}}section{display:grid;grid-template-columns:41% 55%;justify-content:space-between;align-items:center;margin:6% 0;font-size:clamp(18px,1.8vw,25px);line-height:1.32}h1,h2{font:normal min(7.6vw,100px)/1 Georgia,serif;letter-spacing:-.065em;margin:0}h2{font-size:clamp(36px,4vw,58px);letter-spacing:-.05em;margin-bottom:25px}.links{font-size:.85em}.photo img{display:block;width:100%;aspect-ratio:1.48;object-fit:cover;object-position:right}.row{border-top:1px solid #ccc;width:100%;padding:16px 0;text-align:left}.row b{width:23%}.row:after{content:'→';margin-left:auto}dialog{border:none;background:#fcfaf7;color:#181829;padding:32px;width:min(92%,440px);border-radius:14px;font-size:16px}dialog::backdrop{background:#0b0a22a6}dialog h2{font-size:34px;margin-right:25px}dialog img{width:100%}.close{position:absolute;right:20px;top:14px;font-size:26px}label{display:block;margin:16px 0}input{width:100%;accent-color:#324ace}output,select{float:right}select{font:inherit}#roll{background:#182f9f;color:white;padding:10px 20px;border-radius:20px}
 #game{position:fixed;inset:0;background:#100f20;overflow:hidden;touch-action:none}canvas{position:absolute;cursor:crosshair}#game button,#toast{position:absolute;border-radius:30px;background:#15132ccc;color:#fff;font-size:15px;backdrop-filter:blur(8px);padding:10px 16px;top:max(12px,env(safe-area-inset-top));left:12px}#game #prefs{left:auto;right:12px;font-size:20px;padding:6px 14px}#toast{pointer-events:none;top:auto;bottom:max(15px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);text-align:center;width:max-content;max-width:93%;transition:opacity .4s}#game:not([hidden]){animation:show .55s}@keyframes show{from{opacity:.1;filter:blur(9px)}}@media(max-width:740px){main{width:88%}header,nav{gap:18px;font-size:16px}#shark{width:75px}section{display:flex;flex-direction:column;align-items:stretch;gap:28px;margin:36px 0}h1{font-size:15vw}.row{font-size:15px;gap:12px}.row b{width:25%}}
