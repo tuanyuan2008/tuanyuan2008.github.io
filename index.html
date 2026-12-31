@@ -283,7 +283,25 @@ html {
         </td>
         <td width="33%">
             <div class="circular--landscape">
-                <img src="me.jpeg" />
+                <img src="me.jpeg" alt="Sarah Chen" role="link" tabindex="0" draggable="false" style="touch-action:manipulation" />
+                <script>
+                (() => {
+                    const photo = document.currentScript.previousElementSibling;
+                    let last;
+                    const open = () => location.assign('/apt/');
+                    photo.addEventListener('click', e => {
+                        const now = performance.now();
+                        if (e.detail === 0 || e.detail === 2 || (last && now - last.time < 400 &&
+                            Math.hypot(e.clientX - last.x, e.clientY - last.y) < 36)) {
+                            last = null;
+                            open();
+                        } else last = { time: now, x: e.clientX, y: e.clientY };
+                    });
+                    photo.addEventListener('keydown', e => {
+                        if (e.key === 'Enter' && !e.repeat) open();
+                    });
+                })();
+                </script>
             </div>
         <!-- <div id="profile-img" class="col-prof-pic cropcircle">
             <img height="280" width="280" src="IMG_0001.JPG">
