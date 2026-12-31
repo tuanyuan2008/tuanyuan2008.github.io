@@ -57,7 +57,22 @@ function listen(track){
  if(music===track&&!music.paused)return mute()
  mute();music=track;$('#sound').hidden=false;play()
 }
-const actions={Books:()=>shelf('books'),Movies:()=>shelf('movies'),Flights:board,Camera:film,Trips:globe,Desk:()=>modal('<div class=kicker>On my desk</div><h2>Tralango</h2><p>I’m building an iPhone keyboard that helps you learn Mandarin while you text. It suggests phrases and explains when you’d use them.</p>'),Piano:()=>listen(piano),Vinyl:record,Trains:board,Mahjong:()=>say('One more round? 🀄'),Tea:()=>say('A quiet cup of tea.')}
+/* Tea tray */
+function offerTea(){
+ say('喝杯茶吧 · Have some tea')
+ const icon=document.createElementNS('http://www.w3.org/2000/svg','svg')
+ icon.setAttribute('viewBox','0 0 36 32')
+ icon.setAttribute('aria-hidden','true')
+ icon.style.cssText='width:2em;height:1.8em;vertical-align:middle;margin-right:.45em'
+ icon.innerHTML=`<g fill="#fff" stroke="#254e89" stroke-width="1.3" stroke-linejoin="round">
+ <path d="M6 26Q18 33 30 26Z" fill="#aec9ed"/>
+ <path d="M3 12Q7 15 12 25Q18 27 24 25Q29 15 33 12Z"/>
+ <path d="M5 12Q18 1 31 12ZM16 7L15 4H21L20 7Z"/>
+ <path d="M7 15H29M12 23H24"/>
+ <path fill="#3265a0" d="M18 22Q12 18 17 19Q18 13 19 19Q24 18 18 22ZM11 17l2 2M25 17l-2 2"/></g>`
+ $('#toast').prepend(icon)
+}
+const actions={Books:()=>shelf('books'),Movies:()=>shelf('movies'),Flights:board,Camera:film,Trips:globe,Desk:()=>modal('<div class=kicker>On my desk</div><h2>Tralango</h2><p>I’m building an iPhone keyboard that helps you learn Mandarin while you text. It suggests phrases and explains when you’d use them.</p>'),Piano:()=>listen(piano),Vinyl:record,Trains:board,Mahjong:()=>say('再来一局？ · One more round?'),Tea:offerTea}
 for(let name of Object.keys(actions).slice(0,9)){
  let b=document.createElement('button');b.textContent=name;b.onclick=actions[name];$('#quick').appendChild(b)
 }

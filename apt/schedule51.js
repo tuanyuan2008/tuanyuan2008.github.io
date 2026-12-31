@@ -18,14 +18,14 @@ function seasonalSlots(season){
  const times=[rise-1,rise+1,11,14,set-1,set+1,set+2,23,rise-1]
  return rows.map((row,i)=>[times[i],times[i+1],row.slice()])
 }
-const pets={cat:'Russian Blue',ben:'Bengal',akita:'Akita Inu',saint:'Saint Bernard',raccoon:'Raccoon',otter:'River otter'}
+const pets={cat:'Russian Blue',ben:'Bengal',akita:'Akita Inu',saint:'Saint Bernard',raccoon:'Raccoon',otter:'River Otter'}
 const defaults={special:'auto',Owl:25,Cube:10,Cards:50,Chess:50,Snowboard:50,summerDress:'plaid',flowers:"auto",breed:'random',hour:-1,season:'auto',light:'auto',weather:'live',start:'auto'}
 let config={...defaults}
 let isOwner=false
 let cat,props={},timer,pose='',seat=0,arrival=0,weather,season,hr,slot
 function pick(weights){let n=Math.random()*100;return weights.findIndex(w=>(n-=w)<0)}
 const partyLooks={silver:'New Year’s Eve',rave:'Rave night',lbd:'Little black dress'}
-const petOdds=[33,33,15,15,3,1]
+const petOdds=[34,34,14,14,3,1]
 let party='',partyChance=0
 function partyLook(now,hour,choice,chance){
  if(choice==='seasonal')return ''
