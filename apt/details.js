@@ -24,14 +24,12 @@ function findBear(){
  try{localStorage.roomHideouts=JSON.stringify(seen)}catch{}
  say(seen.length===hiding.length?'All five hiding places found!':(images.personal?'Found the plush':'Found Bewear!')+' · '+seen.length+' of 5 hiding places')
 }
-const pianoFile='from-the-start.mp3'
+const pianoFile='piano130.mp3'
 const pianoCredit='From the Start · Laufey · 4/20/26\nArranged by Sophia Liu · Played by Sarah Chen'
 const piano=new Audio()
-piano.preload='none'
-piano.defaultPlaybackRate=1.3
+piano.preload='auto'
+// Tempo is rendered offline to preserve pitch across browsers.
 piano.src=pianoFile
-piano.preservesPitch=true
-piano.playbackRate=piano.defaultPlaybackRate
 piano.loop=true;piano.volume=.45
 let music=piano
 function newYearSky(t){

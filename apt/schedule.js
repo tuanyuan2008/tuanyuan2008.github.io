@@ -19,7 +19,7 @@ function seasonalSlots(season){
  return rows.map((row,i)=>[times[i],times[i+1],row.slice()])
 }
 const pets={cat:'Russian Blue',ben:'Bengal',akita:'Akita Inu',saint:'Saint Bernard',raccoon:'Raccoon',otter:'River Otter'}
-const defaults={special:'auto',Owl:25,Cube:10,Cards:50,Chess:50,Snowboard:50,summerDress:'plaid',flowers:"auto",breed:'random',hour:-1,season:'auto',light:'auto',weather:'live',start:'auto'}
+const defaults={special:'auto',Owl:25,Cube:10,Cards:50,Chess:50,Snowboard:50,summerDress:'daily',flowers:"auto",breed:'random',hour:-1,season:'auto',light:'auto',weather:'live',start:'auto'}
 let config={...defaults}
 let isOwner=false
 let cat,props={},timer,pose='',seat=0,arrival=0,weather,season,hr,slot

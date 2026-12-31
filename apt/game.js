@@ -61,14 +61,6 @@ const actions={Books:()=>shelf('books'),Movies:()=>shelf('movies'),Flights:board
 for(let name of Object.keys(actions).slice(0,9)){
  let b=document.createElement('button');b.textContent=name;b.onclick=actions[name];$('#quick').appendChild(b)
 }
-for(const [slot,id] of [[1,'#fuji'],[2,'#fjord']]){
- const btn=$(id),index=wallCards[slot].index
- const [,place,,src]=trips[index]
- btn.querySelector('img').src=src
- btn.lastChild.textContent=place
- btn.setAttribute('aria-label','Open '+place+' postcard')
- btn.onclick=()=>postcard(index)
-}
 const stampDate=new Intl.DateTimeFormat('en-US',{month:'short',day:'2-digit',year:'numeric',timeZone:'America/New_York'})
 function datePrint(){ $('#stamp').textContent=stampDate.format(new Date()).replace(',','') }
 datePrint()
@@ -120,17 +112,47 @@ $('#shark').onclick=()=>{
 }
 $('#home').onclick=()=>{mute();if(location.pathname==='/apartment'||document.documentElement.classList.contains('roomOnly')){location.assign('https://tuanyuan2008.github.io/');return}game.hidden=true;document.querySelector("main").inert=false;document.body.style.overflow=''}
 onkeydown=e=>{if(!game.hidden&&!dlg.open&&e.key==='Escape')$('#home').click()}
+function bindSportSwitch(button,flip){
+ const card=dlg.querySelector('.sport')
+ card.style.touchAction='pan-y pinch-zoom'
+ card.querySelector('img').draggable=false
+ const switchCard=()=>{
+  if(dlg.querySelector('input:not([readonly]):not([disabled])'))return
+  flip()
+  dlg.querySelector('#otherSport, #flipCard')?.focus({preventScroll:true})
+ }
+ button.onclick=switchCard
+ let start
+ card.onpointerdown=e=>{
+  if(!e.isPrimary||e.button!==0||e.target.closest('input,button'))return
+  start=[e.clientX,e.clientY]
+  card.setPointerCapture(e.pointerId)
+ }
+ card.onpointercancel=()=>{start=null}
+ card.onpointerup=e=>{
+  if(!start||!e.isPrimary)return
+  const dx=e.clientX-start[0],dy=e.clientY-start[1]
+  start=null
+  if(Math.abs(dx)>40&&Math.abs(dx)>1.5*Math.abs(dy))switchCard()
+ }
+ button.onkeydown=card.onkeydown=e=>{
+  if(!['ArrowLeft','ArrowRight'].includes(e.key)||e.target.closest('input')||e.repeat)return
+  e.preventDefault()
+  switchCard()
+ }
+ button.focus({preventScroll:true})
+}
 function openSport(winter){
  if(isOwner)return sportCard(winter)
  const title=winter?'Snowboarding':'Running'
- const labels=winter?['Days on snow','Vertical descent (ft)']:['Miles this year','Best race']
- modal('<div class=kicker>Sports · '+(winter?'02':'01')+' / 02</div><article class="sport '+(winter?'ice':'rose')+'"><header><strong>'+title+'</strong></header><div class=scenery><img src="'+title.toLowerCase()+'.webp" alt=""></div><div id=cardTotals></div></article><button class=pill id=otherSport>'+(winter?'Running':'Snowboarding')+' →</button>')
+ const period=winter?'2026–27 season':'2026'
+ const labels=winter?['Days on snow','Vertical descent (ft)']:['Miles run','Best race']
+ modal('<div class=kicker>Sports · '+(winter?'02':'01')+' / 02</div><article class="sport '+(winter?'ice':'rose')+'"><header><strong>'+title+'</strong><small>'+period+'</small></header><div class=scenery><img src="'+title.toLowerCase()+'.webp" alt=""></div><div id=cardTotals></div></article><button class=pill id=otherSport>'+(winter?'Running':'Snowboarding')+' →</button>')
  dlg.scrollTop=0
- $('#otherSport').onclick=()=>openSport(!winter)
+ bindSportSwitch($('#otherSport'),()=>openSport(!winter))
  const target=$('#cardTotals'),base=game.dataset.cardSource
  if(!base){
   const values=winter?['5','20,000']:['275','10 mi · 01:27:52']
-  labels[0]=winter?'Days on snow · 2026–27':'Miles in 2026'
   target.innerHTML=labels.map((label,i)=>'<label>'+label+'<b>'+values[i]+'</b></label>').join('')
   return
  }
