@@ -1,6 +1,6 @@
 const $=s=>document.querySelector(s),cv=$('canvas'),c=cv.getContext('2d'),dlg=$('dialog'),game=$('#game')
 const images={}
-for(let k of ['bare','life0','life1','life2','record','rose','blossom','bear','clean','chair','chess','desk','keys','book','akita','saint','tea','watch','front','back','cat','ben','snow','cube','cards','s0']){
+for(let k of ['bare','life0','life1','life2','record','rose','sunflowers','blossom','bear','clean','chair','chess','desk','keys','book','akita','saint','tea','watch','front','back','cat','ben','snow','cube','cards','s0']){
  let im=images[k]=new Image;if(k==='blossom')im.onload=()=>cutBranches(im);if(/^s[0-7]$|^life|^(front|back|watch|tea|book|keys|desk)$/.test(k))im.onload=()=>tintHair(im,k);im.src=k+'.png?v=13'
 }
 images.owl=new Image()
@@ -170,7 +170,7 @@ function hit(a,b){
  ...(trainDot?[[trainDot.x,trainDot.y,46,14,()=>trainDetail(trainDot.r)]]:[]),
  ...(planeDot?[[planeDot.x,planeDot.y,28,22,()=>flight(planeDot.p)]]:[]),
  [301,444,10,9,bookmarks],[305,433,19,16,'Books'],
- [707,210,11,14,'Playbill'],[670,188,45,27,'Vinyl'],[238,381,24,29,()=>say(bouquet==='rose'?'Blue Roses':'Sakura')],
+ [707,210,11,14,'Playbill'],[670,188,45,27,'Vinyl'],[238,381,24,29,()=>say(bouquet==='sunflowers'?'Sunflowers':bouquet==='rose'?'Blue Roses':'Sakura')],
 
  [673,50,35,38,globe],[191,103,141,73,board],
  [379,354,40,27,()=>{heart=performance.now();say(pets[cat]+' · '+({cat:'A slow blink.',ben:'A very loud purr.',akita:'A happy tail wag.',saint:'A very slobbery kiss.',raccoon:'So that’s where my green dragon went.',otter:'That’s a very good rock.'})[cat])}],

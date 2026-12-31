@@ -93,8 +93,9 @@ function prop(k,a,b,scale=.5){
 }
 function accents(t){
  const original=lightKey==='clean'||!images[lightKey]?.naturalWidth
- if(original&&bouquet==='rose')draw('bare',205,318,78,99)
- if(bouquet==='rose'){shade(237,414,14,4);prop('rose',212,344)}
+ if(original&&bouquet!=='blossom')draw('bare',205,318,78,99)
+ if(bouquet==='sunflowers'){shade(237,414,14,4);draw('sunflowers',214.25,341,45.5,75)}
+ else if(bouquet==='rose'){shade(237,414,14,4);prop('rose',212,344)}
  else if(!original){shade(237,414,14,4);draw('blossom',209.5,329.5,75.5,87)}
  prop('record',613,155)
  // Rest the folded program against the right panel beside the turntable.

@@ -55,6 +55,10 @@ function summerLook(choice,now=new Date()){
  const date=new Intl.DateTimeFormat('sv-SE',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).format(now)
  return prints[Math.floor(Date.parse(date+'T00:00:00Z')/86400000)%prints.length]
 }
+function seasonalFlower(season,r=Math.random()){
+ const [sakura,sunflowers]={Spring:[.8,.05],Summer:[.15,.60],Fall:[.15,.30],Winter:[.25,0]}[season]
+ return r<sakura?'blossom':r<sakura+sunflowers?'sunflowers':'rose'
+}
 function roll(){
  seriesIndex=Math.floor(Math.random()*seriesNames.length)
  partyChance=Math.random()*100
@@ -64,7 +68,7 @@ function roll(){
  for(let k of ['Owl','Cube','Cards','Snowboard','Chess'])props[k]=Math.random()*100<config[k]
  props.Snowboard&&=season==='Winter'
  previewPhase='';syncWeather();refreshWeather()
- bouquet=config.flowers==="auto"?(Math.random()<(season==="Spring"?.80:.25)?"blossom":"rose"):config.flowers; relocateBear()
+ bouquet=config.flowers==='auto'?seasonalFlower(season):config.flowers; relocateBear()
  enter(config.start==='auto'?activities[pick(slot[2])]:config.start,0,false)
 }
 function say(s){let el=$('#toast');el.classList.toggle('credit',s===pianoCredit);el.textContent=s;el.style.opacity=1;clearTimeout(timer);timer=setTimeout(()=>el.style.opacity=0,3000)}
