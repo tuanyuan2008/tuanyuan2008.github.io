@@ -24,19 +24,21 @@ let config={...defaults}
 let isOwner=false
 let cat,props={},timer,pose='',seat=0,arrival=0,weather,season,hr,slot
 function pick(weights){let n=Math.random()*100;return weights.findIndex(w=>(n-=w)<0)}
-const partyLooks={silver:'New Year’s Eve',rave:'Rave night',lbd:'Little black dress'}
+const partyLooks={silver:'New Year’s Eve',lny:'Lunar New Year · Qipao',cheer:'Olivia Rodrigo',jade:'Chun-Li',rave:'Rave night',lbd:'Little black dress'}
 const petOdds=[34,34,14,14,3,1]
 let party='',partyChance=0
 function partyLook(now,hour,choice,chance){
  if(choice==='seasonal')return ''
  if(Object.hasOwn(partyLooks,choice))return choice
  const local=new Intl.DateTimeFormat('sv-SE',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).format(now)
+ if(local.endsWith('-10-31'))return chance<50?'cheer':'jade'
+ if((local.includes('-01-')||local.includes('-02-'))&&holidayFlower(now)==='plum')return 'lny'
  if(local.endsWith('-12-31'))return 'silver'
  const day=new Date(local+'T12:00:00Z').getUTCDay()
  // An outing after midnight belongs to the previous evening.
  const night=hour<4?(day+6)%7:day
  if(night!==5&&night!==6)return ''
- if(hour<4||hour>=20)return chance<20?'rave':chance<35?'lbd':''
+ if(hour<4||hour>=19)return chance<20?'rave':chance<35?'lbd':''
  return hour>=17&&chance<15?'lbd':''
 }
 function timeNow(){
@@ -55,9 +57,33 @@ function summerLook(choice,now=new Date()){
  const date=new Intl.DateTimeFormat('sv-SE',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).format(now)
  return prints[Math.floor(Date.parse(date+'T00:00:00Z')/86400000)%prints.length]
 }
-function seasonalFlower(season,r=Math.random()){
- const [sakura,sunflowers]={Spring:[.8,.05],Summer:[.15,.60],Fall:[.15,.30],Winter:[.25,0]}[season]
- return r<sakura?'blossom':r<sakura+sunflowers?'sunflowers':'rose'
+function holidayFlower(now){
+ const zone='America/New_York'
+ const local=new Intl.DateTimeFormat('sv-SE',{timeZone:zone,year:'numeric',month:'2-digit',day:'2-digit'}).format(now)
+ const fallback=local.endsWith('-02-14')?'redroses':''
+ // ICU versions disagree on the February 2027 new moon near midnight.
+ if(local.startsWith('2027-02-'))return local==='2027-02-06'?'plum':fallback
+ if(local.endsWith('-10-31'))return 'lilies'
+ try{
+  const cal=new Intl.DateTimeFormat('en-US-u-ca-chinese',{month:'numeric',day:'numeric',timeZone:zone})
+  if(cal.resolvedOptions().calendar!=='chinese')return fallback
+  const parts=cal.formatToParts(now)
+  const value=type=>parts.find(p=>p.type===type)?.value
+  const lunar=value('month')+'/'+value('day')
+  // Lunar New Year takes precedence if it falls on February 14.
+  if(lunar==='1/1')return 'plum'
+  if(lunar==='8/15')return 'osmanthus'
+  if(lunar==='9/9')return 'mums'
+ }catch{}
+ return fallback
+}
+function seasonalFlower(season,r=Math.random(),now=new Date()){
+ const special=holidayFlower(now)
+ if(special)return special
+ if(season==='Fall')return r<.70?'dahlias':r<.85?'sunflowers':'rose'
+ if(season==='Winter')return r<.10?'blossom':r<.25?'dahlias':'rose'
+ if(season==='Summer')return r<.20?'blossom':r<.80?'sunflowers':'rose'
+ return r<.80?'blossom':r<.90?'sunflowers':'rose'
 }
 function roll(){
  seriesIndex=Math.floor(Math.random()*seriesNames.length)

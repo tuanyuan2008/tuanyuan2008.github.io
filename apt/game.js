@@ -1,19 +1,40 @@
 const $=s=>document.querySelector(s),cv=$('canvas'),c=cv.getContext('2d'),dlg=$('dialog'),game=$('#game')
 const images={}
-for(let k of ['bare','life0','life1','life2','record','rose','sunflowers','blossom','bear','clean','chair','chess','desk','keys','book','akita','saint','tea','watch','front','back','cat','ben','snow','cube','cards','s0']){
- let im=images[k]=new Image;if(k==='blossom')im.onload=()=>cutBranches(im);if(/^s[0-7]$|^life|^(front|back|watch|tea|book|keys|desk)$/.test(k))im.onload=()=>tintHair(im,k);im.src=k+'.png?v=13'
+for(let k of ['bare','life0','life1','life2','record','rose','sunflowers','dahlias','mums','lilies','osmanthus','plum','redroses','blossom','bear','clean','chair','chess','desk','keys','book','akita','saint','tea','watch','front','back','cat','ben','snow','cube','cards','s0']){
+ let im=images[k]=new Image;if(k==='blossom')im.onload=()=>cutBranches(im);if(/^s[0-7]$|^life|^(front|back|watch|tea|book|keys|desk)$/.test(k))im.onload=()=>tintHair(im,k);im.src=k+'.png?v=123'
 }
 images.owl=new Image()
 images.owl.src='owl.webp'
 for(const k of ['raccoon','otter']){images[k]=new Image();images[k].src=k+'.webp'}
 const wardrobe={}
+// Use the same pink heart palette on both cheeks, including mirrored seats.
+function cheerSprite(im,k){
+ const box={book:[88,81],desk:[104,72],front:[77,81],life0:[57,76],life2:[81,87],s0:[59,82],tea:[73,81]}[k]
+ if(!box)return im
+ const canvas=document.createElement('canvas')
+ canvas.width=canvas.naturalWidth=im.naturalWidth
+ canvas.height=canvas.naturalHeight=im.naturalHeight
+ const ctx=canvas.getContext('2d')
+ ctx.drawImage(im,0,0)
+ const pixels=ctx.getImageData(...box,16,16),d=pixels.data
+ for(let i=0;i<d.length;i+=4){
+  if(d[i+2]<125||d[i+2]<=d[i+1]+12)continue
+  const light=d[i+1]
+  d[i]=Math.min(255,light+114)
+  d[i+1]=light*.72
+  d[i+2]=light*.65+65
+ }
+ ctx.putImageData(pixels,...box)
+ return canvas
+}
 function outfitSprite(k){
  const prefix=party||(k==='s0'&&season==='Winter'?'winter':{Spring:'spring',Summer:visitDress,Fall:'fall'}[season])
  if(!prefix||(!party&&k==='life0'&&season==='Fall'))return false
  const name=!party&&k==='life0'?'shorts':prefix+'-'+k
  if(!wardrobe[name]){
   const im=wardrobe[name]=new Image()
-  im.src=name+'.webp?v=29'
+  if(prefix==='cheer')im.onload=()=>{wardrobe[name]=cheerSprite(im,k)}
+  im.src=name+'.webp?v=30'
  }
  return wardrobe[name].naturalWidth?wardrobe[name]:false
 }
@@ -62,7 +83,11 @@ for(let name of Object.keys(actions).slice(0,9)){
  let b=document.createElement('button');b.textContent=name;b.onclick=actions[name];$('#quick').appendChild(b)
 }
 const stampDate=new Intl.DateTimeFormat('en-US',{month:'short',day:'2-digit',year:'numeric',timeZone:'America/New_York'})
-function datePrint(){ $('#stamp').textContent=stampDate.format(new Date()).replace(',','') }
+function datePrint(){
+ const stamp=$('#stamp'),today=stampDate.format(new Date()).replace(',','')
+ if(stamp.textContent&&stamp.textContent!==today&&season&&config.flowers==='auto')bouquet=seasonalFlower(season)
+ stamp.textContent=today
+}
 datePrint()
 setInterval(datePrint,60000)
 let raf,heart=0,scale,ox,oy,fitRoom=false
@@ -145,14 +170,14 @@ function bindSportSwitch(button,flip){
 function openSport(winter){
  if(isOwner)return sportCard(winter)
  const title=winter?'Snowboarding':'Running'
- const period=winter?'2026–27 season':'2026'
+ const period=winter?'2025–26 season':'2026'
  const labels=winter?['Days on snow','Vertical descent (ft)']:['Miles run','Best race']
  modal('<div class=kicker>Sports · '+(winter?'02':'01')+' / 02</div><article class="sport '+(winter?'ice':'rose')+'"><header><strong>'+title+'</strong><small>'+period+'</small></header><div class=scenery><img src="'+title.toLowerCase()+'.webp" alt=""></div><div id=cardTotals></div></article><button class=pill id=otherSport>'+(winter?'Running':'Snowboarding')+' →</button>')
  dlg.scrollTop=0
  bindSportSwitch($('#otherSport'),()=>openSport(!winter))
  const target=$('#cardTotals'),base=game.dataset.cardSource
  if(!base){
-  const values=winter?['5','20,000']:['275','10 mi · 01:27:52']
+  const values=winter?['5','20,000']:['279','10 mi · ~1:27:00']
   target.innerHTML=labels.map((label,i)=>'<label>'+label+'<b>'+values[i]+'</b></label>').join('')
   return
  }
@@ -170,7 +195,7 @@ function hit(a,b){
  ...(trainDot?[[trainDot.x,trainDot.y,46,14,()=>trainDetail(trainDot.r)]]:[]),
  ...(planeDot?[[planeDot.x,planeDot.y,28,22,()=>flight(planeDot.p)]]:[]),
  [301,444,10,9,bookmarks],[305,433,19,16,'Books'],
- [707,210,11,14,'Playbill'],[670,188,45,27,'Vinyl'],[238,381,24,29,()=>say(bouquet==='sunflowers'?'Sunflowers':bouquet==='rose'?'Blue Roses':'Sakura')],
+ [707,210,11,14,'Playbill'],[670,188,45,27,'Vinyl'],[238,381,24,29,()=>say(({blossom:'Sakura',rose:'Blue Roses',sunflowers:'Sunflowers',dahlias:'Orange Dahlias',mums:'Chrysanthemums',lilies:'Red Spider Lilies',osmanthus:'Osmanthus · 桂花',plum:'Plum Blossoms · 梅花',redroses:'Red Roses'})[bouquet])],
 
  [673,50,35,38,globe],[191,103,141,73,board],
  [379,354,40,27,()=>{heart=performance.now();say(pets[cat]+' · '+({cat:'A slow blink.',ben:'A very loud purr.',akita:'A happy tail wag.',saint:'A very slobbery kiss.',raccoon:'So that’s where my green dragon went.',otter:'That’s a very good rock.'})[cat])}],

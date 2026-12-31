@@ -92,7 +92,7 @@ html.roomOnly,html.roomOnly body{background:#f2ebda}
 #spPanel p{margin:14px 0}
 #spPanel #unlink{margin-left:8px;color:#943e42}
 #musicSetup{margin-bottom:12px}
-#summerPrints{border:0;padding:6px 0 10px;color:#595165;font-size:15px}
+#summerPrints,#closet{border:0;padding:6px 0 10px;color:#595165;font-size:15px}
 .prints{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:12px 0 8px}
 .prints label{display:flex;flex-direction:column;justify-content:flex-end;position:relative;gap:7px;border:1px solid #ded4ce;background:#f3ece6;border-radius:9px;padding:7px 0;font:13px var(--ui);color:#453841;cursor:pointer}
 .prints img{height:clamp(104px,32vw,147px);object-fit:contain;object-position:center}
@@ -440,3 +440,8 @@ dialog .albumNote{font:400 21px/1.3 var(--hand);margin:4px 0 12px;color:#785342}
 #game #toast.credit{padding:8px 11px;text-wrap:wrap}
 #game #toast.credit::first-line,dialog #tuneName::first-line{font-weight:700;font-size:1.12em;color:var(--ink)}
 dialog #tuneName{font-size:clamp(12px,3.5vw,15px)}
+
+#closet .muted{line-height:1.5}
+#lookGrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+#lookGrid label{justify-content:flex-start;text-align:center;text-wrap:balance}
+#lookGrid img{width:100%;height:clamp(90px,26vw,116px)}

@@ -372,7 +372,7 @@ function readingLinks(){
   savedLink('Ask Polly','Heather Havrilesky · Since 2012','https://www.ask-polly.com/')
 }
 function deskPicks(){
- modal('<div class=kicker>On my desk</div><h2>Tralango</h2><p>I’m building an iPhone keyboard that helps you learn Mandarin while you text. It suggests phrases and explains when you’d use them.</p>')
+ modal('<div class=kicker>On my desk</div><h2><a href="https://tuanyuan2008.github.io/tralango/" target="_blank" rel="noopener noreferrer">Tralango ↗</a></h2><p>I’m building an iPhone keyboard that helps you learn Mandarin while you text. It suggests phrases and explains when you’d use them.</p>')
 }
 function showClips(){
  modal(screeningTabs('Clips')+'<h2>My favorite video</h2>'+

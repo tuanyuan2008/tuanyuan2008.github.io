@@ -33,7 +33,7 @@ piano.src=pianoFile
 piano.loop=true;piano.volume=.45
 let music=piano
 function newYearSky(t){
- if(party!=='silver'||!['Twilight','Night','Midnight'].includes(phase))return
+ if(!['silver','lny'].includes(party)||!['Twilight','Night','Midnight'].includes(phase))return
  const still=matchMedia('(prefers-reduced-motion: reduce)').matches
  c.save()
  for(const [x,y,d,r,color] of [[151,59,0,19,'#ffd48b'],[271,42,1800,16,'#e8e6ff'],[194,39,3700,13,'#ffac9e']]){
@@ -94,7 +94,11 @@ function prop(k,a,b,scale=.5){
 function accents(t){
  const original=lightKey==='clean'||!images[lightKey]?.naturalWidth
  if(original&&bouquet!=='blossom')draw('bare',205,318,78,99)
- if(bouquet==='sunflowers'){shade(237,414,14,4);draw('sunflowers',214.25,341,45.5,75)}
+ if(['dahlias','mums','lilies','osmanthus','plum','redroses'].includes(bouquet)){
+  shade(237,414,14,4)
+  draw(bouquet,209,334,56,82)
+ }
+ else if(bouquet==='sunflowers'){shade(237,414,14,4);draw('sunflowers',214.25,341,45.5,75)}
  else if(bouquet==='rose'){shade(237,414,14,4);prop('rose',212,344)}
  else if(!original){shade(237,414,14,4);draw('blossom',209.5,329.5,75.5,87)}
  prop('record',613,155)
